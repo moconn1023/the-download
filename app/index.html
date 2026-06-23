@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ReadyToBuild.io</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-content">
+    <header class="app-header" id="app-header"></header>
+    <main class="page-content">
+
+      <!-- Metrics Row -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">💰</span> Monthly Revenue</div>
+          <div class="metric-value" id="m-rev">$0</div>
+          <div class="metric-change up">↑ 23%<span class="metric-change-label">vs last month</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">🤖</span> Active AI Agents</div>
+          <div class="metric-value" id="m-agents">0</div>
+          <div class="metric-change up">↑ 2<span class="metric-change-label">added this week</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">✍️</span> Content Published</div>
+          <div class="metric-value" id="m-content">0</div>
+          <div class="metric-change up">↑ 18%<span class="metric-change-label">this month</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">🎯</span> Leads Generated</div>
+          <div class="metric-value" id="m-leads">0</div>
+          <div class="metric-change up">↑ 31%<span class="metric-change-label">vs last month</span></div>
+        </div>
+      </div>
+
+      <!-- Main grid -->
+      <div class="grid-main-aside-lg" style="align-items:start">
+
+        <!-- Left column -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+
+          <!-- Revenue chart -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Revenue Trend</div>
+                <div class="card-subtitle">Monthly recurring revenue · last 12 months</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <span style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:5px">
+                  <span style="width:10px;height:2px;background:var(--accent-cyan);display:inline-block;border-radius:1px"></span>MRR
+                </span>
+                <span style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:5px">
+                  <span style="width:10px;height:2px;background:var(--accent-purple);display:inline-block;border-radius:1px"></span>Target
+                </span>
+              </div>
+            </div>
+            <div style="height:180px;width:100%">
+              <svg id="revenue-chart" width="100%" height="100%" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="chart-labels" style="padding-top:8px">
+              <span class="chart-label">Jul</span><span class="chart-label">Aug</span>
+              <span class="chart-label">Sep</span><span class="chart-label">Oct</span>
+              <span class="chart-label">Nov</span><span class="chart-label">Dec</span>
+              <span class="chart-label">Jan</span><span class="chart-label">Feb</span>
+              <span class="chart-label">Mar</span><span class="chart-label">Apr</span>
+              <span class="chart-label">May</span><span class="chart-label">Jun</span>
+            </div>
+          </div>
+
+          <!-- Active Campaigns -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Active Campaigns</div>
+              <a href="campaigns.html" class="btn btn-ghost btn-sm">View all →</a>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Campaign</th><th>Type</th><th>Reach</th><th>Conv. Rate</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div style="font-weight:600;font-size:13px">Summer Product Launch</div><div style="font-size:11px;color:var(--text-muted)">Started Jun 1</div></td>
+                  <td><span class="badge badge-info">📧 Email</span></td>
+                  <td>4,821</td>
+                  <td><span style="color:var(--success);font-weight:600">3.8%</span></td>
+                  <td><span class="badge badge-success"><span class="status-dot active"></span>Active</span></td>
+                </tr>
+                <tr>
+                  <td><div style="font-weight:600;font-size:13px">Weekly Newsletter</div><div style="font-size:11px;color:var(--text-muted)">Every Thursday</div></td>
+                  <td><span class="badge badge-info">📧 Email</span></td>
+                  <td>2,156</td>
+                  <td><span style="color:var(--success);font-weight:600">5.2%</span></td>
+                  <td><span class="badge badge-success"><span class="status-dot active"></span>Active</span></td>
+                </tr>
+                <tr>
+                  <td><div style="font-weight:600;font-size:13px">Instagram Growth Push</div><div style="font-size:11px;color:var(--text-muted)">Started May 28</div></td>
+                  <td><span class="badge badge-purple">📱 Social</span></td>
+                  <td>18,402</td>
+                  <td><span style="color:var(--success);font-weight:600">1.4%</span></td>
+                  <td><span class="badge badge-success"><span class="status-dot active"></span>Active</span></td>
+                </tr>
+                <tr>
+                  <td><div style="font-weight:600;font-size:13px">Q3 Google Ads</div><div style="font-size:11px;color:var(--text-muted)">Launching Jul 1</div></td>
+                  <td><span class="badge badge-warning">🎯 Ads</span></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td><span class="badge badge-warning"><span class="status-dot paused"></span>Draft</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+
+          <!-- AI Agents Status -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">AI Agents</div>
+              <a href="agents.html" class="btn btn-ghost btn-sm">Manage →</a>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div class="flex-between" style="padding:10px;background:var(--surface-2);border-radius:8px">
+                <div class="flex-center gap-8">
+                  <span style="font-size:18px">🤖</span>
+                  <div>
+                    <div style="font-size:13px;font-weight:600">Marketing Agent</div>
+                    <div style="font-size:11px;color:var(--text-muted)">1,247 tasks this month</div>
+                  </div>
+                </div>
+                <span class="badge badge-success"><span class="status-dot active"></span>Running</span>
+              </div>
+              <div class="flex-between" style="padding:10px;background:var(--surface-2);border-radius:8px">
+                <div class="flex-center gap-8">
+                  <span style="font-size:18px">✍️</span>
+                  <div>
+                    <div style="font-size:13px;font-weight:600">Content Writer</div>
+                    <div style="font-size:11px;color:var(--text-muted)">89 pieces created</div>
+                  </div>
+                </div>
+                <span class="badge badge-success"><span class="status-dot active"></span>Running</span>
+              </div>
+              <div class="flex-between" style="padding:10px;background:var(--surface-2);border-radius:8px">
+                <div class="flex-center gap-8">
+                  <span style="font-size:18px">📧</span>
+                  <div>
+                    <div style="font-size:13px;font-weight:600">Email Campaigner</div>
+                    <div style="font-size:11px;color:var(--text-muted)">4,521 emails sent</div>
+                  </div>
+                </div>
+                <span class="badge badge-success"><span class="status-dot active"></span>Running</span>
+              </div>
+              <div class="flex-between" style="padding:10px;background:var(--surface-2);border-radius:8px">
+                <div class="flex-center gap-8">
+                  <span style="font-size:18px">📱</span>
+                  <div>
+                    <div style="font-size:13px;font-weight:600">Social Media</div>
+                    <div style="font-size:11px;color:var(--text-muted)">Resumes tomorrow</div>
+                  </div>
+                </div>
+                <span class="badge badge-warning"><span class="status-dot paused"></span>Paused</span>
+              </div>
+              <div class="flex-between" style="padding:10px;background:var(--surface-2);border-radius:8px">
+                <div class="flex-center gap-8">
+                  <span style="font-size:18px">🎯</span>
+                  <div>
+                    <div style="font-size:13px;font-weight:600">Lead Capture</div>
+                    <div style="font-size:11px;color:var(--text-muted)">847 leads this month</div>
+                  </div>
+                </div>
+                <span class="badge badge-success"><span class="status-dot active"></span>Running</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Feed -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Recent Activity</div>
+              <span style="font-size:11px;color:var(--text-muted)">Live</span>
+            </div>
+            <div>
+              <div class="activity-item">
+                <div class="activity-dot">🤖</div>
+                <div>
+                  <div class="activity-text">Marketing Agent sent <strong>124 follow-up emails</strong></div>
+                  <div class="activity-time">2 min ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot">🎯</div>
+                <div>
+                  <div class="activity-text">Lead Capture added <strong>12 new leads</strong> from blog</div>
+                  <div class="activity-time">14 min ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot">✍️</div>
+                <div>
+                  <div class="activity-text">Content Writer published <strong>"5 Ways to Scale Solo"</strong></div>
+                  <div class="activity-time">1 hr ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot">💰</div>
+                <div>
+                  <div class="activity-text">New subscription: <strong>Builder Plan · $99/mo</strong></div>
+                  <div class="activity-time">3 hr ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot">📊</div>
+                <div>
+                  <div class="activity-text">Weekly report generated — <strong>+31% leads</strong></div>
+                  <div class="activity-time">Yesterday</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px">The Download Newsletter</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="flex-between">
+                <span style="font-size:13px;color:var(--text-secondary)">Subscribers</span>
+                <span style="font-weight:700">8,421</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div class="flex-between" style="font-size:12px">
+                  <span style="color:var(--text-secondary)">Open rate</span>
+                  <span style="color:var(--success);font-weight:600">42.8%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:42.8%"></div></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div class="flex-between" style="font-size:12px">
+                  <span style="color:var(--text-secondary)">Click rate</span>
+                  <span style="color:var(--accent-cyan);font-weight:600">8.3%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:8.3%"></div></div>
+              </div>
+              <div class="flex-between" style="margin-top:4px">
+                <span style="font-size:13px;color:var(--text-secondary)">Issues sent</span>
+                <span style="font-weight:700">47</span>
+              </div>
+              <a href="content.html" class="btn btn-secondary btn-sm" style="justify-content:center">Manage Newsletter →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  initPlatform('dashboard', 'Dashboard');
+
+  // Animate metrics
+  setTimeout(() => {
+    animNum(document.getElementById('m-rev'), 12847, '$', '');
+    animNum(document.getElementById('m-agents'), 5);
+    animNum(document.getElementById('m-content'), 142);
+    animNum(document.getElementById('m-leads'), 2891);
+  }, 200);
+
+  // Revenue chart — actual MRR vs targets
+  window.addEventListener('load', () => {
+    const svg = document.getElementById('revenue-chart');
+    const mrr  = [5800, 6200, 6900, 7400, 7200, 8100, 8600, 9300, 10200, 11100, 11900, 12847];
+    const tgt  = [7000, 7000, 7500, 8000, 8500, 8500, 9000, 9500, 10000, 10500, 11000, 12000];
+    drawLineChart(svg, mrr, [], { dual: true, data2: tgt, color: '#00d4ff', color2: '#7c3aed' });
+  });
+</script>
+</body>
+</html>

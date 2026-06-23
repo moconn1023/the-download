@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — ReadyToBuild.io</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-content">
+    <header class="app-header" id="app-header"></header>
+    <main class="page-content">
+
+      <div class="settings-layout">
+        <!-- Settings Sidebar Nav -->
+        <div>
+          <div class="settings-nav">
+            <div class="settings-nav-item active" onclick="switchSettings('profile',this)">👤 Profile</div>
+            <div class="settings-nav-item" onclick="switchSettings('business',this)">🏢 Business</div>
+            <div class="settings-nav-item" onclick="switchSettings('billing',this)">💳 Billing</div>
+            <div class="settings-nav-item" onclick="switchSettings('brand',this)">🎨 Brand Voice</div>
+            <div class="settings-nav-item" onclick="switchSettings('notifications',this)">🔔 Notifications</div>
+            <div class="settings-nav-item" onclick="switchSettings('team',this)">👥 Team</div>
+            <div class="settings-nav-item" onclick="switchSettings('api',this)">🔑 API Keys</div>
+            <div class="settings-nav-item" onclick="switchSettings('danger',this)" style="margin-top:auto;color:var(--error)">⚠️ Danger Zone</div>
+          </div>
+        </div>
+
+        <!-- Settings Content -->
+        <div>
+
+          <!-- Profile -->
+          <div class="settings-section active" id="section-profile">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Profile Settings</div>
+                <button class="btn btn-primary btn-sm" onclick="saveSection(this,'Profile')">Save Changes</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)">
+                <div style="width:64px;height:64px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700">M</div>
+                <div>
+                  <div style="font-size:14px;font-weight:600;margin-bottom:4px">Mo Connor</div>
+                  <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">Builder Plan</div>
+                  <button class="btn btn-secondary btn-sm" onclick="showToast('Photo upload coming soon','info')">Change Photo</button>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">First Name</label>
+                  <input class="form-input" type="text" value="Mo">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Last Name</label>
+                  <input class="form-input" type="text" value="Connor">
+                </div>
+                <div class="form-group" style="grid-column:1/-1">
+                  <label class="form-label">Email Address</label>
+                  <input class="form-input" type="email" value="mo@readytobuild.io">
+                </div>
+                <div class="form-group" style="grid-column:1/-1">
+                  <label class="form-label">Bio</label>
+                  <textarea class="form-input">Solo operator building ReadyToBuild.io — the operating platform for one-person businesses.</textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Twitter/X</label>
+                  <input class="form-input" type="text" value="@readytobuildio">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Website</label>
+                  <input class="form-input" type="text" value="readytobuild.io">
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div style="margin-bottom:8px;font-size:13px;font-weight:600">Change Password</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Current Password</label>
+                  <input class="form-input" type="password" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">New Password</label>
+                  <input class="form-input" type="password" placeholder="••••••••">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business -->
+          <div class="settings-section" id="section-business">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Business Settings</div>
+                <button class="btn btn-primary btn-sm" onclick="saveSection(this,'Business')">Save Changes</button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Business Name</label>
+                <input class="form-input" type="text" value="ReadyToBuild.io">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Business Type</label>
+                <select class="form-select">
+                  <option selected>SaaS / Software</option>
+                  <option>eCommerce</option><option>Consulting</option>
+                  <option>Content Creator</option><option>Agency</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Industry</label>
+                <select class="form-select">
+                  <option selected>Technology & AI</option>
+                  <option>Marketing</option><option>Finance</option>
+                  <option>E-commerce</option><option>Education</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Target Customer</label>
+                <textarea class="form-input">Solo operators, indie founders, and one-person businesses who want to scale without hiring.</textarea>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Monthly Revenue Range</label>
+                  <select class="form-select">
+                    <option>$10k–$25k/mo</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Team Size</label>
+                  <select class="form-select">
+                    <option>Just me (solo)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Billing -->
+          <div class="settings-section" id="section-billing">
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Current Plan</div>
+                  <div class="card-subtitle">Billed annually · renews Jan 1, 2027</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="openModal('upgrade-modal')">Upgrade to Operator</button>
+              </div>
+              <div style="background:var(--gradient);border-radius:12px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden">
+                <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:rgba(255,255,255,0.1);border-radius:50%"></div>
+                <div style="font-size:11px;font-weight:600;opacity:0.8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px">Current Plan</div>
+                <div style="font-size:28px;font-weight:800;margin-bottom:2px">Builder Plan</div>
+                <div style="font-size:14px;opacity:0.85">$99 / month · billed annually</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div style="padding:12px;background:var(--surface-2);border-radius:8px">
+                  <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px">AI Agent seats</div>
+                  <div style="font-size:20px;font-weight:800">5 / 10</div>
+                </div>
+                <div style="padding:12px;background:var(--surface-2);border-radius:8px">
+                  <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px">Content pieces / mo</div>
+                  <div style="font-size:20px;font-weight:800">142 / 500</div>
+                </div>
+                <div style="padding:12px;background:var(--surface-2);border-radius:8px">
+                  <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px">Email sends / mo</div>
+                  <div style="font-size:20px;font-weight:800">4.5k / 50k</div>
+                </div>
+                <div style="padding:12px;background:var(--surface-2);border-radius:8px">
+                  <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px">Next invoice</div>
+                  <div style="font-size:20px;font-weight:800">$990</div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Payment Method</div>
+                <button class="btn btn-ghost btn-sm" onclick="showToast('Card updated','info')">Update</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:8px">
+                <div style="width:42px;height:28px;background:#1a1f71;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:white">VISA</div>
+                <div>
+                  <div style="font-size:13px;font-weight:600">•••• •••• •••• 4242</div>
+                  <div style="font-size:11px;color:var(--text-secondary)">Expires 12/2027</div>
+                </div>
+                <span class="badge badge-success" style="margin-left:auto">Primary</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Voice -->
+          <div class="settings-section" id="section-brand">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Brand Voice Profile</div>
+                <button class="btn btn-primary btn-sm" onclick="saveSection(this,'Brand Voice')">Save Changes</button>
+              </div>
+              <div style="background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.15);border-radius:8px;padding:12px;margin-bottom:16px;font-size:12px;color:var(--text-secondary)">
+                🤖 All AI agents use this profile when writing copy, emails, and content. Keep it accurate for best results.
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tone</label>
+                <select class="form-select">
+                  <option selected>Direct & confident (default)</option>
+                  <option>Professional & formal</option><option>Friendly & casual</option>
+                  <option>Educational & helpful</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Voice Description</label>
+                <textarea class="form-input" style="min-height:100px">Direct, no-BS, empowering. Speak to smart people building real businesses. Use specific numbers. Avoid corporate jargon. Sound like a trusted friend who happens to be an expert.</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Words to Always Use</label>
+                <input class="form-input" type="text" value="solo operator, build, automate, scale, results, revenue">
+                <div class="form-hint">Comma-separated keywords your brand uses frequently</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Words to Never Use</label>
+                <input class="form-input" type="text" value="synergy, leverage, disruptive, pivot, ecosystem">
+                <div class="form-hint">Banned buzzwords and terms</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sample Content (for AI training)</label>
+                <textarea class="form-input" style="min-height:120px" placeholder="Paste 2-3 examples of your best-performing content here…">I replaced my $8,000/month marketing team with 5 AI agents.
+
+Here's exactly how I did it — and the real numbers.
+
+Last January I was paying: $2,400/month content writer, $2,800/month social media manager, $1,800/month email marketer.
+
+Today I pay $99/month for ReadyToBuild.io. Same output. Better results.</textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="settings-section" id="section-notifications">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Notification Preferences</div>
+                <button class="btn btn-primary btn-sm" onclick="saveSection(this,'Notifications')">Save Changes</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0">
+                <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px">Agent Activity</div>
+                <div class="flex-between" style="padding:12px 0;border-bottom:1px solid var(--border)">
+                  <div><div style="font-size:13px;font-weight:600">Agent errors</div><div style="font-size:11px;color:var(--text-secondary)">When an agent fails or needs attention</div></div>
+                  <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                </div>
+                <div class="flex-between" style="padding:12px 0;border-bottom:1px solid var(--border)">
+                  <div><div style="font-size:13px;font-weight:600">Daily digest</div><div style="font-size:11px;color:var(--text-secondary)">Summary of agent activity each morning</div></div>
+                  <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                </div>
+                <div class="flex-between" style="padding:12px 0;border-bottom:1px solid var(--border)">
+                  <div><div style="font-size:13px;font-weight:600">Content published</div><div style="font-size:11px;color:var(--text-secondary)">When agent publishes new content</div></div>
+                  <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+                </div>
+                <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin:16px 0 12px">Revenue & Growth</div>
+                <div class="flex-between" style="padding:12px 0;border-bottom:1px solid var(--border)">
+                  <div><div style="font-size:13px;font-weight:600">New subscriber</div><div style="font-size:11px;color:var(--text-secondary)">Email notification for each new paid signup</div></div>
+                  <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                </div>
+                <div class="flex-between" style="padding:12px 0;border-bottom:1px solid var(--border)">
+                  <div><div style="font-size:13px;font-weight:600">Revenue milestones</div><div style="font-size:11px;color:var(--text-secondary)">When you hit $1k, $5k, $10k increments</div></div>
+                  <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                </div>
+                <div class="flex-between" style="padding:12px 0">
+                  <div><div style="font-size:13px;font-weight:600">Weekly performance report</div><div style="font-size:11px;color:var(--text-secondary)">Every Monday at 8am</div></div>
+                  <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team -->
+          <div class="settings-section" id="section-team">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Team Members</div>
+                <button class="btn btn-primary btn-sm" onclick="openModal('invite-modal')">Invite Member</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:8px;margin-bottom:12px">
+                <div style="width:36px;height:36px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">M</div>
+                <div style="flex:1">
+                  <div style="font-size:13px;font-weight:600">Mo Connor <span style="font-size:11px;color:var(--accent-cyan)">(you)</span></div>
+                  <div style="font-size:11px;color:var(--text-secondary)">mo@readytobuild.io</div>
+                </div>
+                <span class="badge badge-info">Owner</span>
+              </div>
+              <div style="text-align:center;padding:32px;color:var(--text-secondary);border:1px dashed var(--border);border-radius:8px">
+                <div style="font-size:24px;margin-bottom:8px;opacity:0.5">👥</div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:4px">Solo for now</div>
+                <div style="font-size:12px">Invite collaborators or VAs when you're ready to scale.</div>
+                <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="openModal('invite-modal')">Invite Someone</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- API Keys -->
+          <div class="settings-section" id="section-api">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">API Keys</div>
+                <button class="btn btn-primary btn-sm" onclick="generateKey()">Generate New Key</button>
+              </div>
+              <div style="background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.15);border-radius:8px;padding:12px;margin-bottom:16px;font-size:12px;color:var(--text-secondary)">
+                🔑 Use these keys to connect ReadyToBuild.io to your own tools via our API. Keep them secret.
+              </div>
+              <div id="api-keys-list">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:8px;margin-bottom:8px">
+                  <div style="flex:1">
+                    <div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px">Production Key</div>
+                    <div class="font-mono" style="font-size:12px;color:var(--accent-cyan)">r2b_live_sk_••••••••••••••••••••••••4k2m</div>
+                  </div>
+                  <button class="btn btn-ghost btn-xs" onclick="showToast('Key copied to clipboard ✓')">Copy</button>
+                  <button class="btn btn-danger btn-xs" onclick="showToast('Key revoked','error')">Revoke</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:8px">
+                  <div style="flex:1">
+                    <div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px">Test Key</div>
+                    <div class="font-mono" style="font-size:12px;color:var(--text-secondary)">r2b_test_sk_••••••••••••••••••••••••8p9q</div>
+                  </div>
+                  <button class="btn btn-ghost btn-xs" onclick="showToast('Key copied to clipboard ✓')">Copy</button>
+                  <button class="btn btn-danger btn-xs" onclick="showToast('Key revoked','error')">Revoke</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="settings-section" id="section-danger">
+            <div class="card" style="border-color:rgba(248,81,73,0.3)">
+              <div class="card-header">
+                <div class="card-title" style="color:var(--error)">Danger Zone</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:16px">
+                <div class="flex-between" style="padding:14px;border:1px solid var(--border);border-radius:8px">
+                  <div>
+                    <div style="font-size:13px;font-weight:600">Export all data</div>
+                    <div style="font-size:12px;color:var(--text-secondary)">Download a full copy of your data as JSON</div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" onclick="showToast('Export started — check your email','info')">Export Data</button>
+                </div>
+                <div class="flex-between" style="padding:14px;border:1px solid var(--border);border-radius:8px">
+                  <div>
+                    <div style="font-size:13px;font-weight:600">Pause all agents</div>
+                    <div style="font-size:12px;color:var(--text-secondary)">Stop all AI agents immediately (can be resumed)</div>
+                  </div>
+                  <button class="btn btn-warning btn-sm" style="background:rgba(210,153,34,0.15);color:var(--warning);border:1px solid rgba(210,153,34,0.3)" onclick="showToast('All agents paused','info')">Pause All</button>
+                </div>
+                <div class="flex-between" style="padding:14px;border:1px solid rgba(248,81,73,0.2);border-radius:8px;background:rgba(248,81,73,0.04)">
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:var(--error)">Delete Account</div>
+                    <div style="font-size:12px;color:var(--text-secondary)">Permanently delete your account and all data</div>
+                  </div>
+                  <button class="btn btn-danger btn-sm" onclick="showToast('Email sent to confirm deletion','error')">Delete Account</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Upgrade Modal -->
+<div class="modal-overlay" id="upgrade-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🚀 Upgrade to Operator</div>
+      <button class="modal-close" onclick="closeModal('upgrade-modal')">✕</button>
+    </div>
+    <div style="background:var(--gradient);border-radius:10px;padding:16px;margin-bottom:16px;text-align:center">
+      <div style="font-size:24px;font-weight:800;margin-bottom:4px">$199 / month</div>
+      <div style="font-size:13px;opacity:0.9">billed annually · save $480/year</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px">
+      <div class="flex-center gap-8" style="font-size:13px"><span style="color:var(--success)">✓</span> Unlimited AI agents</div>
+      <div class="flex-center gap-8" style="font-size:13px"><span style="color:var(--success)">✓</span> Unlimited content pieces</div>
+      <div class="flex-center gap-8" style="font-size:13px"><span style="color:var(--success)">✓</span> 500k email sends/month</div>
+      <div class="flex-center gap-8" style="font-size:13px"><span style="color:var(--success)">✓</span> White-label reports</div>
+      <div class="flex-center gap-8" style="font-size:13px"><span style="color:var(--success)">✓</span> Priority support</div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal('upgrade-modal')">Maybe later</button>
+      <button class="btn btn-primary" onclick="closeModal('upgrade-modal');showToast('Plan upgraded to Operator ✓')">Upgrade Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Invite Modal -->
+<div class="modal-overlay" id="invite-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">👥 Invite Team Member</div>
+      <button class="modal-close" onclick="closeModal('invite-modal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" type="email" placeholder="teammate@company.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Role</label>
+      <select class="form-select">
+        <option>Editor (can create & edit content)</option>
+        <option>Viewer (read-only access)</option>
+        <option>Admin (full access)</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-ghost" onclick="closeModal('invite-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('invite-modal');showToast('Invite sent ✓')">Send Invite</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  initPlatform('settings', 'Settings');
+
+  function switchSettings(id, el) {
+    document.querySelectorAll('.settings-nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('section-' + id).classList.add('active');
+  }
+
+  function saveSection(btn, name) {
+    btn.textContent = 'Saving…';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Save Changes';
+      btn.disabled = false;
+      showToast(`${name} settings saved ✓`);
+    }, 800);
+  }
+
+  function generateKey() {
+    const key = 'r2b_live_sk_' + Math.random().toString(36).substr(2, 24);
+    showToast('New API key generated ✓');
+  }
+</script>
+</body>
+</html>

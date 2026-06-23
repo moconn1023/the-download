@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Growth Intelligence — ReadyToBuild.io</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-content">
+    <header class="app-header" id="app-header"></header>
+    <main class="page-content">
+
+      <!-- Date range + export -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--text-primary)">June 2026</div>
+          <div style="font-size:11px;color:var(--text-secondary)">AI-powered insights · Updated every 15 minutes</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <div style="display:flex;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+            <button class="btn btn-ghost btn-sm" style="border-radius:0;border:none" onclick="setRange(this,'7d')">7D</button>
+            <button class="btn btn-ghost btn-sm" style="border-radius:0;border:none;background:rgba(0,212,255,0.1);color:var(--accent-cyan)" onclick="setRange(this,'30d')">30D</button>
+            <button class="btn btn-ghost btn-sm" style="border-radius:0;border:none" onclick="setRange(this,'90d')">90D</button>
+            <button class="btn btn-ghost btn-sm" style="border-radius:0;border:none" onclick="setRange(this,'1y')">1Y</button>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="showToast('Exporting report…','info')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export
+          </button>
+        </div>
+      </div>
+
+      <!-- Metric cards -->
+      <div class="metrics-grid" style="margin-bottom:20px">
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">💰</span> MRR</div>
+          <div class="metric-value" id="m-mrr">$0</div>
+          <div class="metric-change up">↑ 23% <span class="metric-change-label">MoM</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">👥</span> Total Subscribers</div>
+          <div class="metric-value" id="m-subs">0</div>
+          <div class="metric-change up">↑ 847 <span class="metric-change-label">this month</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">🔄</span> Churn Rate</div>
+          <div class="metric-value">1.8%</div>
+          <div class="metric-change up">↓ 0.4% <span class="metric-change-label">vs last month</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">💎</span> LTV</div>
+          <div class="metric-value">$892</div>
+          <div class="metric-change up">↑ 12% <span class="metric-change-label">vs last quarter</span></div>
+        </div>
+      </div>
+
+      <!-- Revenue chart (full width) -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Revenue Growth</div>
+            <div class="card-subtitle">MRR trend over 12 months · automated by AI agents</div>
+          </div>
+          <div style="display:flex;gap:16px;font-size:12px">
+            <span style="display:flex;align-items:center;gap:5px;color:var(--text-secondary)">
+              <span style="width:12px;height:2px;background:var(--accent-cyan);display:inline-block;border-radius:1px"></span>Actual MRR
+            </span>
+            <span style="display:flex;align-items:center;gap:5px;color:var(--text-secondary)">
+              <span style="width:12px;height:2px;background:var(--accent-purple);display:inline-block;border-radius:1px"></span>Projected
+            </span>
+          </div>
+        </div>
+        <div style="height:200px;width:100%">
+          <svg id="revenue-chart" width="100%" height="100%" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="chart-labels" style="padding-top:8px">
+          <span class="chart-label">Jul '25</span><span class="chart-label">Aug</span>
+          <span class="chart-label">Sep</span><span class="chart-label">Oct</span>
+          <span class="chart-label">Nov</span><span class="chart-label">Dec</span>
+          <span class="chart-label">Jan '26</span><span class="chart-label">Feb</span>
+          <span class="chart-label">Mar</span><span class="chart-label">Apr</span>
+          <span class="chart-label">May</span><span class="chart-label">Jun</span>
+        </div>
+      </div>
+
+      <!-- Bottom row -->
+      <div class="grid-main-aside" style="gap:16px;align-items:start">
+
+        <!-- Left: traffic + content -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+
+          <!-- Traffic Sources -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Traffic Sources</div>
+              <span style="font-size:12px;color:var(--text-muted)">25,379 sessions this month</span>
+            </div>
+            <div style="height:160px;width:100%">
+              <svg id="traffic-chart" width="100%" height="100%"></svg>
+            </div>
+          </div>
+
+          <!-- Top Content -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Top Performing Content</div>
+              <a href="content.html" class="btn btn-ghost btn-sm">View all →</a>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr><th>Content</th><th>Type</th><th>Views</th><th>Conversions</th><th>Revenue</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div style="font-weight:600;font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">5 Ways to Scale with One Person</div></td>
+                  <td><span class="badge badge-purple">Blog</span></td>
+                  <td>2,841</td>
+                  <td><span style="color:var(--success);font-weight:600">184</span></td>
+                  <td style="font-weight:600">$4,280</td>
+                </tr>
+                <tr>
+                  <td><div style="font-weight:600;font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">The Download #47</div></td>
+                  <td><span class="badge badge-info">Email</span></td>
+                  <td>3,912</td>
+                  <td><span style="color:var(--success);font-weight:600">89</span></td>
+                  <td style="font-weight:600">$1,840</td>
+                </tr>
+                <tr>
+                  <td><div style="font-weight:600;font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">AI replaced my $8k/month team</div></td>
+                  <td><span class="badge badge-success">Social</span></td>
+                  <td>18,402</td>
+                  <td><span style="color:var(--success);font-weight:600">312</span></td>
+                  <td style="font-weight:600">$2,890</td>
+                </tr>
+                <tr>
+                  <td><div style="font-weight:600;font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Solo Operator's Email Guide</div></td>
+                  <td><span class="badge badge-purple">Blog</span></td>
+                  <td>1,920</td>
+                  <td><span style="color:var(--success);font-weight:600">67</span></td>
+                  <td style="font-weight:600">$890</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: agent ROI + funnel -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+
+          <!-- Agent ROI -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Agent ROI</div>
+              <span class="badge badge-success">💚 Positive</span>
+            </div>
+            <div style="background:rgba(63,185,80,0.07);border:1px solid rgba(63,185,80,0.2);border-radius:8px;padding:12px;margin-bottom:14px;text-align:center">
+              <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px">Monthly savings vs. human team</div>
+              <div style="font-size:28px;font-weight:800;color:var(--success)">$7,940</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="flex-between">
+                <span style="font-size:12px;color:var(--text-secondary)">🤖 Marketing Agent</span>
+                <span style="font-size:12px;font-weight:600;color:var(--success)">$2,400/mo saved</span>
+              </div>
+              <div class="flex-between">
+                <span style="font-size:12px;color:var(--text-secondary)">✍️ Content Writer</span>
+                <span style="font-size:12px;font-weight:600;color:var(--success)">$3,200/mo saved</span>
+              </div>
+              <div class="flex-between">
+                <span style="font-size:12px;color:var(--text-secondary)">📧 Email Campaigner</span>
+                <span style="font-size:12px;font-weight:600;color:var(--success)">$1,600/mo saved</span>
+              </div>
+              <div class="flex-between">
+                <span style="font-size:12px;color:var(--text-secondary)">🎯 Lead Capture</span>
+                <span style="font-size:12px;font-weight:600;color:var(--success)">$740/mo saved</span>
+              </div>
+              <div class="divider" style="margin:4px 0"></div>
+              <div class="flex-between">
+                <span style="font-size:12px;color:var(--text-secondary)">Platform cost</span>
+                <span style="font-size:12px;font-weight:600;color:var(--error)">-$99/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conversion Funnel -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Conversion Funnel</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div>
+                <div class="flex-between" style="margin-bottom:5px;font-size:12px">
+                  <span style="color:var(--text-secondary)">👁️ Visitors</span>
+                  <span style="font-weight:700">25,379</span>
+                </div>
+                <div class="progress-bar" style="height:6px"><div class="progress-fill" style="width:100%"></div></div>
+              </div>
+              <div>
+                <div class="flex-between" style="margin-bottom:5px;font-size:12px">
+                  <span style="color:var(--text-secondary)">📝 Signups</span>
+                  <span style="font-weight:700">2,891 <span style="font-weight:400;color:var(--text-muted)">(11.4%)</span></span>
+                </div>
+                <div class="progress-bar" style="height:6px"><div class="progress-fill" style="width:11.4%"></div></div>
+              </div>
+              <div>
+                <div class="flex-between" style="margin-bottom:5px;font-size:12px">
+                  <span style="color:var(--text-secondary)">🎯 Trial starts</span>
+                  <span style="font-weight:700">842 <span style="font-weight:400;color:var(--text-muted)">(29.1%)</span></span>
+                </div>
+                <div class="progress-bar" style="height:6px"><div class="progress-fill" style="width:29.1%;background:var(--accent-purple)"></div></div>
+              </div>
+              <div>
+                <div class="flex-between" style="margin-bottom:5px;font-size:12px">
+                  <span style="color:var(--text-secondary)">💳 Paid subs</span>
+                  <span style="font-weight:700">384 <span style="font-weight:400;color:var(--text-muted)">(45.6%)</span></span>
+                </div>
+                <div class="progress-bar" style="height:6px"><div class="progress-fill" style="width:45.6%;background:var(--success)"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subscriber growth -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px">Newsletter Growth</div>
+            <div style="height:100px;width:100%">
+              <svg id="subs-chart" width="100%" height="100%"></svg>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:var(--text-muted)">
+              <span>Apr</span><span>May</span><span>Jun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  initPlatform('analytics', 'Growth Intelligence');
+
+  setTimeout(() => {
+    animNum(document.getElementById('m-mrr'), 12847, '$');
+    animNum(document.getElementById('m-subs'), 8421);
+  }, 200);
+
+  function setRange(el, range) {
+    el.closest('div').querySelectorAll('button').forEach(b => {
+      b.style.background = '';
+      b.style.color = '';
+    });
+    el.style.background = 'rgba(0,212,255,0.1)';
+    el.style.color = 'var(--accent-cyan)';
+    showToast(`Showing ${range} data`, 'info');
+  }
+
+  window.addEventListener('load', () => {
+    // Revenue chart
+    const revSvg = document.getElementById('revenue-chart');
+    const mrr  = [5800, 6200, 6900, 7400, 7200, 8100, 8600, 9300, 10200, 11100, 11900, 12847];
+    const proj = [6500, 7200, 7800, 8400, 8800, 9200, 9800, 10400, 11000, 11800, 12500, 14000];
+    drawLineChart(revSvg, mrr, [], { dual: true, data2: proj, color: '#00d4ff', color2: '#7c3aed', padT: 16, padB: 10 });
+
+    // Traffic bar chart
+    const trafficSvg = document.getElementById('traffic-chart');
+    drawBarChart(trafficSvg,
+      [9840, 7210, 5420, 2890],
+      ['Organic Search', 'Social Media', 'Email', 'Direct'],
+      { color: '#00d4ff', horizontal: true }
+    );
+
+    // Subscriber growth
+    const subsSvg = document.getElementById('subs-chart');
+    const subs = [5200, 5480, 5720, 5900, 6100, 6320, 6480, 6800, 7100, 7340, 7820, 8421];
+    drawLineChart(subsSvg, subs, [], { color: '#3fb950', padT: 8, padB: 8 });
+  });
+</script>
+</body>
+</html>

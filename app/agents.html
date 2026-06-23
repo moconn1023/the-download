@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agents — ReadyToBuild.io</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-content">
+    <header class="app-header" id="app-header"></header>
+    <main class="page-content">
+
+      <!-- Top stats -->
+      <div class="metrics-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">✅</span> Active</div>
+          <div class="metric-value" style="color:var(--success)">4</div>
+          <div style="font-size:11px;color:var(--text-muted)">Running continuously</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">⏸️</span> Paused</div>
+          <div class="metric-value" style="color:var(--warning)">1</div>
+          <div style="font-size:11px;color:var(--text-muted)">Scheduled resume</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">⚡</span> Tasks Today</div>
+          <div class="metric-value" id="m-tasks">0</div>
+          <div class="metric-change up">↑ 12%<span class="metric-change-label">vs yesterday</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">🤖</span> Total Tasks (MTD)</div>
+          <div class="metric-value" id="m-mtd">0</div>
+          <div class="metric-change up">↑ 34%<span class="metric-change-label">vs last month</span></div>
+        </div>
+      </div>
+
+      <!-- Agents grid -->
+      <div class="section-header">
+        <div>
+          <div class="section-title">Your AI Agents</div>
+          <div class="section-subtitle">Autonomous workers managing your business 24/7</div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('create-agent-modal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Agent
+        </button>
+      </div>
+
+      <div class="grid-3" style="gap:16px">
+
+        <!-- Marketing Agent -->
+        <div class="agent-card" onclick="openAgent('marketing')">
+          <div class="agent-card-header">
+            <div class="agent-icon" style="background:rgba(0,212,255,0.12)">🤖</div>
+            <span class="badge badge-success"><span class="status-dot active"></span>Active</span>
+          </div>
+          <div>
+            <div class="agent-name">Marketing Agent</div>
+            <div class="agent-type">Campaign Management · Automation</div>
+          </div>
+          <div class="divider" style="margin:8px 0"></div>
+          <div style="display:flex;justify-content:space-between">
+            <div class="agent-stat">
+              <div class="agent-stat-value">1,247</div>
+              <div class="agent-stat-label">Tasks this month</div>
+            </div>
+            <div class="agent-stat" style="text-align:right">
+              <div class="agent-stat-value" style="font-size:16px;color:var(--success)">98.2%</div>
+              <div class="agent-stat-label">Success rate</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted)">Last action: Sent campaign digest · 2 min ago</div>
+          <div style="display:flex;gap:6px;margin-top:4px">
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();showToast('Agent paused','info')">Pause</button>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openModal('agent-log-modal')">Logs</button>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openModal('agent-config-modal')">Config</button>
+          </div>
+        </div>
+
+        <!-- Content Writer -->
+        <div class="agent-card" onclick="openAgent('content')">
+          <div class="agent-card-header">
+            <div class="agent-icon" style="background:rgba(124,58,237,0.15)">✍️</div>
+            <span class="badge badge-success"><span class="status-dot active"></span>Active</span>
+          </div>
+          <div>
+            <div class="agent-name">Content Writer</div>
+            <div class="agent-type">Blog · Email · Social Copy</div>
+          </div>
+          <div class="divider" style="margin:8px 0"></div>
+          <div style="display:flex;justify-content:space-between">
+            <div class="agent-stat">
+              <div class="agent-stat-value">89</div>
+              <div class="agent-stat-label">Pieces created</div>
+            </div>
+            <div class="agent-stat" style="text-align:right">
+              <div class="agent-stat-value" style="font-size:16px;color:var(--success)">94.7%</div>
+              <div class="agent-stat-label">Approved rate</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted)">Last action: Published blog post · 1 hr ago</div>
+          <div style="display:flex;gap:6px;margin-top:4px">
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();showToast('Agent paused','info')">Pause</button>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openModal('agent-log-modal')">Logs</button>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openModal('agent-config-modal')">Config</button>
+          </div>
+        </div>
+
+        <!-- Email Campaigner -->
+        <div class="agent-card" onclick="openAgent('email')">
+          <div class="agent-card-header">
+            <div class="agent-icon" style="background:rgba(0,212,255,0.12)">📧</div>
+            <span class="badge badge-success"><span class="status-dot active"></span>Active</span>
+          </div>
+          <div>
+            <div class="agent-name">Email Campaigner</div>
+            <div class="agent-type">Drip Sequences · Newsletters</div>
+          </div>
+          <div class="divider" style="margin:8px 0"></div>
+          <div style="display:flex;justify-content:space-between">
+            <div class="agent-stat">
+              <div class="agent-stat-value">4,521</div>
+              <div class="agent-stat-label">Emails sent</div>
+            </div>
+            <div class="agent-stat" style="text-align:right">
+              <div class="agent-stat-value" style="font-size:16px;color:var(--success)">42.8%</div>
+              <div class="agent-stat-label">Open rate</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted)">Last action: Sent 124 follow-ups · 5 min ago</div>
+          <div style="display:flex;gap:6px;margin-top:4px">
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();showToast('Agent paused','info')">Pause</button>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openModal('agent-log-modal')">Logs</button>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openModal('agent-config-modal')">Config</button>
+          </div>
+        </div>
+
+        <!-- Social Media (paused) -->
+        <div class="agent-card" style="opacity:0.75" onclick="openAgent('social')">
+          <div class="agent-card-header">
+            <div class="agent-icon" style="background:rgba(210,153,34,0.12)">📱</div>
+            <span class="badge badge-warning"><span class="status-dot paused"></span>Paused</span>
+          </div>
+          <div>
+            <div class="agent-name">Social Media Agent</div>
+            <div class="agent-type">Instagram · Twitter/X · LinkedIn</div>
+          </div>
+          <div class="divider" style="margin:8px 0"></div>
+          <div style="display:flex;justify-content:space-between">
+            <div class="agent-stat">
+              <div class="agent-stat-value">234</div>
+              <div class="agent-stat-label">Posts published</div>
+            </div>
+            <div class="agent-stat" style="text-align:right">
+              <div class="agent-stat-value" style="font-size:16px;color:var(--warning)">Paused</div>
+              <div class="agent-stat-label">Resumes Jul 1</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted)">Paused for content refresh · Jun 22</div>
+          <div style="display:flex;gap:6px;margin-top:4px">
+            <button class="btn btn-success btn-xs" onclick="event.stopPropagation();resumeAgent(this)">Resume</button>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openModal('agent-log-modal')">Logs</button>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openModal('agent-config-modal')">Config</button>
+          </div>
+        </div>
+
+        <!-- Lead Capture -->
+        <div class="agent-card" onclick="openAgent('leads')">
+          <div class="agent-card-header">
+            <div class="agent-icon" style="background:rgba(63,185,80,0.12)">🎯</div>
+            <span class="badge badge-success"><span class="status-dot active"></span>Active</span>
+          </div>
+          <div>
+            <div class="agent-name">Lead Capture Agent</div>
+            <div class="agent-type">Forms · Scrapers · CRM Sync</div>
+          </div>
+          <div class="divider" style="margin:8px 0"></div>
+          <div style="display:flex;justify-content:space-between">
+            <div class="agent-stat">
+              <div class="agent-stat-value">847</div>
+              <div class="agent-stat-label">Leads captured</div>
+            </div>
+            <div class="agent-stat" style="text-align:right">
+              <div class="agent-stat-value" style="font-size:16px;color:var(--success)">$15.18</div>
+              <div class="agent-stat-label">Cost per lead</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted)">Last action: Captured 12 leads · 14 min ago</div>
+          <div style="display:flex;gap:6px;margin-top:4px">
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();showToast('Agent paused','info')">Pause</button>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openModal('agent-log-modal')">Logs</button>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openModal('agent-config-modal')">Config</button>
+          </div>
+        </div>
+
+        <!-- Add Agent card -->
+        <div class="agent-card" style="border-style:dashed;cursor:pointer;align-items:center;justify-content:center;min-height:220px;gap:16px;opacity:0.6" onclick="openModal('create-agent-modal')">
+          <div style="width:48px;height:48px;border-radius:12px;border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:24px">+</div>
+          <div style="text-align:center">
+            <div style="font-weight:600;font-size:14px">Add New Agent</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">Deploy another AI worker</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Activity Log -->
+      <div class="card" style="margin-top:16px">
+        <div class="card-header">
+          <div class="card-title">Agent Activity Log</div>
+          <button class="btn btn-ghost btn-sm" onclick="refreshLogs(this)">Refresh</button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Time</th><th>Agent</th><th>Action</th><th>Result</th><th>Duration</th></tr>
+          </thead>
+          <tbody id="log-table">
+            <tr><td style="color:var(--text-muted)">Now</td><td>🤖 Marketing</td><td>Scheduled campaign digest email</td><td><span class="badge badge-success">✓ Success</span></td><td>0.3s</td></tr>
+            <tr><td style="color:var(--text-muted)">2m ago</td><td>📧 Email</td><td>Sent 124 follow-up sequences</td><td><span class="badge badge-success">✓ Success</span></td><td>8.2s</td></tr>
+            <tr><td style="color:var(--text-muted)">14m ago</td><td>🎯 Lead Capture</td><td>Scraped & scored 12 new leads</td><td><span class="badge badge-success">✓ Success</span></td><td>3.1s</td></tr>
+            <tr><td style="color:var(--text-muted)">1hr ago</td><td>✍️ Content</td><td>Published "5 Ways to Scale Solo"</td><td><span class="badge badge-success">✓ Success</span></td><td>12.4s</td></tr>
+            <tr><td style="color:var(--text-muted)">2hr ago</td><td>🤖 Marketing</td><td>A/B test variant analysis</td><td><span class="badge badge-success">✓ Success</span></td><td>1.8s</td></tr>
+            <tr><td style="color:var(--text-muted)">3hr ago</td><td>📧 Email</td><td>Personalized onboarding sequence · user #2891</td><td><span class="badge badge-success">✓ Success</span></td><td>0.9s</td></tr>
+            <tr><td style="color:var(--text-muted)">4hr ago</td><td>🎯 Lead Capture</td><td>Synced 47 leads to Mailchimp</td><td><span class="badge badge-warning">⚠ Warning</span></td><td>5.6s</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Create Agent Modal -->
+<div class="modal-overlay" id="create-agent-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🤖 Deploy New Agent</div>
+      <button class="modal-close" onclick="closeModal('create-agent-modal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Agent Name</label>
+      <input class="form-input" type="text" placeholder="e.g. Podcast Promotion Agent">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Agent Type</label>
+      <select class="form-select">
+        <option>Marketing & Campaigns</option>
+        <option>Content Creation</option>
+        <option>Email Automation</option>
+        <option>Social Media</option>
+        <option>Lead Generation</option>
+        <option>Customer Support</option>
+        <option>Analytics & Reporting</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Primary Goal</label>
+      <textarea class="form-input" placeholder="Describe what this agent should achieve. E.g. 'Automatically post 3x per week on Instagram and Twitter with content from our blog...'"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Training Data</label>
+      <select class="form-select">
+        <option>Use existing brand voice & content</option>
+        <option>Upload custom training data</option>
+        <option>Start from scratch</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Schedule</label>
+      <select class="form-select">
+        <option>Continuous (24/7)</option>
+        <option>Business hours only (9am–6pm)</option>
+        <option>Custom schedule</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-ghost" onclick="closeModal('create-agent-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="createAgent(this)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Deploy Agent
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Agent Log Modal -->
+<div class="modal-overlay" id="agent-log-modal">
+  <div class="modal" style="width:580px">
+    <div class="modal-header">
+      <div class="modal-title">Agent Activity Log</div>
+      <button class="modal-close" onclick="closeModal('agent-log-modal')">✕</button>
+    </div>
+    <div style="background:var(--surface-2);border-radius:8px;padding:14px;font-family:monospace;font-size:12px;color:var(--text-secondary);max-height:300px;overflow-y:auto;line-height:1.8">
+      <div><span style="color:var(--text-muted)">[2026-06-23 14:32:01]</span> <span style="color:var(--success)">SUCCESS</span> Queued 124 follow-up emails for sequence #A42</div>
+      <div><span style="color:var(--text-muted)">[2026-06-23 14:30:15]</span> <span style="color:var(--success)">SUCCESS</span> Personalization tokens resolved for 124 contacts</div>
+      <div><span style="color:var(--text-muted)">[2026-06-23 14:28:44]</span> <span style="color:var(--accent-cyan)">INFO</span>    Fetching open rates from Mailchimp API</div>
+      <div><span style="color:var(--text-muted)">[2026-06-23 14:25:00]</span> <span style="color:var(--success)">SUCCESS</span> Segment refresh — 4,821 active contacts</div>
+      <div><span style="color:var(--text-muted)">[2026-06-23 13:00:01]</span> <span style="color:var(--success)">SUCCESS</span> Daily digest scheduled · sending 8am tomorrow</div>
+      <div><span style="color:var(--text-muted)">[2026-06-23 12:47:33]</span> <span style="color:var(--warning)">WARN</span>    Rate limit approaching · throttling to 50/min</div>
+      <div><span style="color:var(--text-muted)">[2026-06-23 11:30:00]</span> <span style="color:var(--success)">SUCCESS</span> A/B test variant B winning (CR 3.8% vs 2.1%)</div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px">
+      <button class="btn btn-ghost" onclick="closeModal('agent-log-modal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Agent Config Modal -->
+<div class="modal-overlay" id="agent-config-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">⚙️ Agent Configuration</div>
+      <button class="modal-close" onclick="closeModal('agent-config-modal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Max emails per day</label>
+      <input class="form-input" type="number" value="500">
+    </div>
+    <div class="form-group">
+      <label class="form-label">AI Model</label>
+      <select class="form-select">
+        <option>Claude Sonnet 4.6 (Recommended)</option>
+        <option>Claude Haiku 4.5 (Fast)</option>
+        <option>Claude Opus 4.8 (Most powerful)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tone override</label>
+      <select class="form-select">
+        <option>Use brand voice profile</option>
+        <option>Professional</option>
+        <option>Friendly & casual</option>
+        <option>Direct & concise</option>
+      </select>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+      <div class="flex-between">
+        <div>
+          <div style="font-size:13px;font-weight:600">Auto-approve content</div>
+          <div style="font-size:11px;color:var(--text-secondary)">Skip human review for routine tasks</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+      </div>
+      <div class="flex-between">
+        <div>
+          <div style="font-size:13px;font-weight:600">Smart scheduling</div>
+          <div style="font-size:11px;color:var(--text-secondary)">Send at optimal open-rate times</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal('agent-config-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('agent-config-modal');showToast('Agent configuration saved')">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  initPlatform('agents', 'AI Agents',
+    `<button class="btn btn-primary btn-sm" onclick="openModal('create-agent-modal')">+ New Agent</button>`
+  );
+  setTimeout(() => {
+    animNum(document.getElementById('m-tasks'), 342);
+    animNum(document.getElementById('m-mtd'), 6843);
+  }, 200);
+
+  function openAgent(id) {
+    showToast('Opening agent detail…', 'info');
+  }
+  function resumeAgent(btn) {
+    btn.closest('.agent-card').style.opacity = '1';
+    btn.closest('.agent-card').querySelector('.badge').outerHTML = '<span class="badge badge-success"><span class="status-dot active"></span>Active</span>';
+    btn.outerHTML = '<button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();showToast(\'Agent paused\',\'info\')">Pause</button>';
+    showToast('Social Media Agent resumed ✓');
+  }
+  function createAgent(btn) {
+    btn.textContent = 'Deploying…';
+    btn.disabled = true;
+    setTimeout(() => {
+      closeModal('create-agent-modal');
+      showToast('New agent deployed and training ✓');
+      btn.textContent = 'Deploy Agent';
+      btn.disabled = false;
+    }, 1200);
+  }
+  function refreshLogs(btn) {
+    btn.textContent = 'Loading…';
+    setTimeout(() => { btn.textContent = 'Refresh'; showToast('Logs refreshed', 'info'); }, 800);
+  }
+</script>
+</body>
+</html>

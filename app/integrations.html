@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integrations — ReadyToBuild.io</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-content">
+    <header class="app-header" id="app-header"></header>
+    <main class="page-content">
+
+      <!-- Header -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+        <div>
+          <div style="font-size:13px;color:var(--text-secondary)">Connect your tools · AI agents sync data automatically</div>
+        </div>
+        <div class="filter-input" style="width:240px;flex:none">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--text-muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search integrations…" oninput="filterIntegrations(this.value)">
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div style="display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap">
+        <div style="background:rgba(63,185,80,0.08);border:1px solid rgba(63,185,80,0.2);border-radius:var(--radius-lg);padding:14px 20px;display:flex;align-items:center;gap:12px">
+          <div style="font-size:24px;font-weight:800;color:var(--success)">4</div>
+          <div>
+            <div style="font-size:13px;font-weight:600">Connected</div>
+            <div style="font-size:11px;color:var(--text-muted)">Active & syncing</div>
+          </div>
+        </div>
+        <div style="background:rgba(210,153,34,0.08);border:1px solid rgba(210,153,34,0.2);border-radius:var(--radius-lg);padding:14px 20px;display:flex;align-items:center;gap:12px">
+          <div style="font-size:24px;font-weight:800;color:var(--warning)">2</div>
+          <div>
+            <div style="font-size:13px;font-weight:600">Needs Auth</div>
+            <div style="font-size:11px;color:var(--text-muted)">Token expired</div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 20px;display:flex;align-items:center;gap:12px">
+          <div style="font-size:24px;font-weight:800">40+</div>
+          <div>
+            <div style="font-size:13px;font-weight:600">Available</div>
+            <div style="font-size:11px;color:var(--text-muted)">Ready to connect</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connected -->
+      <div class="section-header"><div class="section-title">✅ Connected Integrations</div></div>
+      <div class="grid-3" style="gap:14px;margin-bottom:28px" id="connected-grid">
+
+        <div class="integration-card">
+          <div class="integration-logo">💳</div>
+          <div class="integration-info">
+            <div class="integration-name">Stripe</div>
+            <div class="integration-desc">Payments & subscriptions</div>
+            <div style="margin-top:6px"><span class="badge badge-success">Connected</span></div>
+          </div>
+          <div style="margin-left:auto">
+            <button class="btn btn-ghost btn-xs" onclick="openModal('integration-detail-modal');setIntegrationDetail('Stripe','💳','Connected since Jan 2026 · $47,200 processed')">Manage</button>
+          </div>
+        </div>
+
+        <div class="integration-card">
+          <div class="integration-logo">📧</div>
+          <div class="integration-info">
+            <div class="integration-name">Mailchimp</div>
+            <div class="integration-desc">Email marketing & lists</div>
+            <div style="margin-top:6px"><span class="badge badge-success">Connected</span></div>
+          </div>
+          <div style="margin-left:auto">
+            <button class="btn btn-ghost btn-xs" onclick="openModal('integration-detail-modal');setIntegrationDetail('Mailchimp','📧','8,421 subscribers synced · Last sync: 2 min ago')">Manage</button>
+          </div>
+        </div>
+
+        <div class="integration-card">
+          <div class="integration-logo">📊</div>
+          <div class="integration-info">
+            <div class="integration-name">Google Analytics</div>
+            <div class="integration-desc">Traffic & conversion data</div>
+            <div style="margin-top:6px"><span class="badge badge-success">Connected</span></div>
+          </div>
+          <div style="margin-left:auto">
+            <button class="btn btn-ghost btn-xs" onclick="openModal('integration-detail-modal');setIntegrationDetail('Google Analytics','📊','25,379 sessions tracked this month')">Manage</button>
+          </div>
+        </div>
+
+        <div class="integration-card">
+          <div class="integration-logo">𝕏</div>
+          <div class="integration-info">
+            <div class="integration-name">Twitter/X</div>
+            <div class="integration-desc">Social posting & analytics</div>
+            <div style="margin-top:6px"><span class="badge badge-success">Connected</span></div>
+          </div>
+          <div style="margin-left:auto">
+            <button class="btn btn-ghost btn-xs" onclick="openModal('integration-detail-modal');setIntegrationDetail('Twitter/X','𝕏','@readytobuildio · 4,821 followers')">Manage</button>
+          </div>
+        </div>
+
+        <div class="integration-card" style="border-color:rgba(210,153,34,0.3)">
+          <div class="integration-logo">🔗</div>
+          <div class="integration-info">
+            <div class="integration-name">Zapier</div>
+            <div class="integration-desc">Workflow automation</div>
+            <div style="margin-top:6px"><span class="badge badge-warning">⚠ Needs Auth</span></div>
+          </div>
+          <div style="margin-left:auto">
+            <button class="btn btn-secondary btn-xs" onclick="reconnect(this,'Zapier')">Reconnect</button>
+          </div>
+        </div>
+
+        <div class="integration-card" style="border-color:rgba(210,153,34,0.3)">
+          <div class="integration-logo">🔔</div>
+          <div class="integration-info">
+            <div class="integration-name">Slack</div>
+            <div class="integration-desc">Agent notifications</div>
+            <div style="margin-top:6px"><span class="badge badge-warning">⚠ Needs Auth</span></div>
+          </div>
+          <div style="margin-left:auto">
+            <button class="btn btn-secondary btn-xs" onclick="reconnect(this,'Slack')">Reconnect</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Available by category -->
+      <div id="available-section">
+        <div class="section-header"><div class="section-title">🔌 Available Integrations</div></div>
+
+        <!-- eCommerce -->
+        <div style="margin-bottom:20px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">eCommerce</div>
+          <div class="grid-3" style="gap:12px">
+            <div class="integration-card integration-avail" data-name="Shopify">
+              <div class="integration-logo">🛍️</div>
+              <div class="integration-info"><div class="integration-name">Shopify</div><div class="integration-desc">Product & order sync</div></div>
+              <button class="btn btn-primary btn-xs" onclick="connectIntegration(this,'Shopify')">Connect</button>
+            </div>
+            <div class="integration-card integration-avail" data-name="WooCommerce">
+              <div class="integration-logo">🛒</div>
+              <div class="integration-info"><div class="integration-name">WooCommerce</div><div class="integration-desc">WordPress eCommerce</div></div>
+              <button class="btn btn-primary btn-xs" onclick="connectIntegration(this,'WooCommerce')">Connect</button>
+            </div>
+            <div class="integration-card integration-avail" data-name="Gumroad">
+              <div class="integration-logo">🍬</div>
+              <div class="integration-info"><div class="integration-name">Gumroad</div><div class="integration-desc">Digital product sales</div></div>
+              <button class="btn btn-primary btn-xs" onclick="connectIntegration(this,'Gumroad')">Connect</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email & Marketing -->
+        <div style="margin-bottom:20px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Email & Marketing</div>
+          <div class="grid-3" style="gap:12px">
+            <div class="integration-card integration-avail" data-name="ConvertKit">
+              <div class="integration-logo">📬</div>
+              <div class="integration-info"><div class="integration-name">ConvertKit</div><div class="integration-desc">Email list & sequences</div></div>
+              <button class="btn btn-primary btn-xs" onclick="connectIntegration(this,'ConvertKit')">Connect</button>
+            </div>
+            <div class="integration-card integration-avail" data-name="Beehiiv">
+              <div class="integration-logo">🐝</div>
+              <div class="integration-info"><div class="integration-name">Beehiiv</div><div class="integration-desc">Newsletter platform</div></div>
+              <button class="btn btn-primary btn-xs" onclick="connectIntegration(this,'Beehiiv')">Connect</button>
+            </div>
+            <div class="integration-card integration-avail" data-name="ActiveCampaign">
+              <div class="integration-logo">⚡</div>
+              <div class="integration-info"><div class="integration-name">ActiveCampaign</div><div class="integration-desc">CRM & email automation</div></div>
+              <button class="btn btn-primary btn-xs" onclick="connectIntegration(this,'ActiveCampaign')">Connect</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div style="margin-bottom:20px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Social Media</div>
+          <div class="grid-3" style="gap:12px">
+            <div class="integration-card integration-avail" data-name="Instagram">
+              <div class="integration-logo">📸</div>
+              <div class="integration-info"><div class="integration-name">Instagram</div><div class="integration-desc">Post & story scheduling</div></div>
+              <button class="btn btn-primary btn-xs" onclick="connectIntegration(this,'Instagram')">Connect</button>
+            </div>
+            <div class="integration-card integration-avail" data-name="LinkedIn">
+              <div class="integration-logo">💼</div>
+              <div class="integration-info"><div class="integration-name">LinkedIn</div><div class="integration-desc">Professional posts</div></div>
+              <button class="btn btn-primary btn-xs" onclick="connectIntegration(this,'LinkedIn')">Connect</button>
+            </div>
+            <div class="integration-card integration-avail" data-name="Buffer">
+              <div class="integration-logo">📅</div>
+              <div class="integration-info"><div class="integration-name">Buffer</div><div class="integration-desc">Social scheduling</div></div>
+              <button class="btn btn-primary btn-xs" onclick="connectIntegration(this,'Buffer')">Connect</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Productivity -->
+        <div style="margin-bottom:20px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Productivity</div>
+          <div class="grid-3" style="gap:12px">
+            <div class="integration-card integration-avail" data-name="Notion">
+              <div class="integration-logo">📓</div>
+              <div class="integration-info"><div class="integration-name">Notion</div><div class="integration-desc">Docs & content sync</div></div>
+              <button class="btn btn-primary btn-xs" onclick="connectIntegration(this,'Notion')">Connect</button>
+            </div>
+            <div class="integration-card integration-avail" data-name="Airtable">
+              <div class="integration-logo">📋</div>
+              <div class="integration-info"><div class="integration-name">Airtable</div><div class="integration-desc">Data & project tracking</div></div>
+              <button class="btn btn-primary btn-xs" onclick="connectIntegration(this,'Airtable')">Connect</button>
+            </div>
+            <div class="integration-card integration-avail" data-name="Webflow">
+              <div class="integration-logo">🌊</div>
+              <div class="integration-info"><div class="integration-name">Webflow</div><div class="integration-desc">CMS & landing pages</div></div>
+              <button class="btn btn-primary btn-xs" onclick="connectIntegration(this,'Webflow')">Connect</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Integration Detail Modal -->
+<div class="modal-overlay" id="integration-detail-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div id="detail-logo" style="font-size:28px"></div>
+        <div class="modal-title" id="detail-name"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('integration-detail-modal')">✕</button>
+    </div>
+    <div id="detail-info" style="background:var(--surface-2);border-radius:8px;padding:12px;font-size:13px;color:var(--text-secondary);margin-bottom:16px"></div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+      <div class="flex-between">
+        <div>
+          <div style="font-size:13px;font-weight:600">Auto-sync data</div>
+          <div style="font-size:11px;color:var(--text-secondary)">Agents read & write automatically</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+      </div>
+      <div class="flex-between">
+        <div>
+          <div style="font-size:13px;font-weight:600">Webhook notifications</div>
+          <div style="font-size:11px;color:var(--text-secondary)">Real-time event triggers</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-danger btn-sm" onclick="closeModal('integration-detail-modal');showToast('Integration disconnected','error')">Disconnect</button>
+      <button class="btn btn-primary" onclick="closeModal('integration-detail-modal');showToast('Settings saved ✓')">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  initPlatform('integrations', 'Integrations');
+
+  function setIntegrationDetail(name, logo, info) {
+    document.getElementById('detail-name').textContent = name;
+    document.getElementById('detail-logo').textContent = logo;
+    document.getElementById('detail-info').textContent = info;
+  }
+
+  function connectIntegration(btn, name) {
+    btn.textContent = 'Connecting…';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Connected ✓';
+      btn.className = 'btn btn-success btn-xs';
+      showToast(`${name} connected successfully ✓`);
+    }, 1200);
+  }
+
+  function reconnect(btn, name) {
+    btn.textContent = 'Reconnecting…';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.closest('.integration-card').style.borderColor = 'var(--border)';
+      btn.closest('.integration-card').querySelector('.badge').outerHTML = '<span class="badge badge-success">Connected</span>';
+      btn.outerHTML = '<button class="btn btn-ghost btn-xs" onclick="showToast(\'Manage integration\',\'info\')">Manage</button>';
+      showToast(`${name} reconnected ✓`);
+    }, 1400);
+  }
+
+  function filterIntegrations(q) {
+    const lq = q.toLowerCase();
+    document.querySelectorAll('.integration-avail').forEach(card => {
+      const name = card.dataset.name || '';
+      card.style.display = name.toLowerCase().includes(lq) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campaigns — ReadyToBuild.io</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-content">
+    <header class="app-header" id="app-header"></header>
+    <main class="page-content">
+
+      <!-- Stats -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">🚀</span> Active</div>
+          <div class="metric-value" style="color:var(--success)">3</div>
+          <div style="font-size:11px;color:var(--text-muted)">Running now</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">📬</span> Total Reach</div>
+          <div class="metric-value" id="m-reach">0</div>
+          <div class="metric-change up">↑ 18%<span class="metric-change-label">this month</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">📊</span> Avg Open Rate</div>
+          <div class="metric-value">36.4%</div>
+          <div class="metric-change up">↑ 4.2%<span class="metric-change-label">vs industry</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">💰</span> Revenue Attributed</div>
+          <div class="metric-value" id="m-rev">$0</div>
+          <div class="metric-change up">↑ 28%<span class="metric-change-label">vs last month</span></div>
+        </div>
+      </div>
+
+      <!-- Tabs + Filters -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+          <div class="tabs" style="margin-bottom:0;border-bottom:none">
+            <div class="tab active" data-tab="all" onclick="filterCampaigns('all',this)">All <span class="tab-count">6</span></div>
+            <div class="tab" data-tab="active" onclick="filterCampaigns('active',this)">Active <span class="tab-count">3</span></div>
+            <div class="tab" data-tab="draft" onclick="filterCampaigns('draft',this)">Drafts <span class="tab-count">1</span></div>
+            <div class="tab" data-tab="completed" onclick="filterCampaigns('completed',this)">Completed <span class="tab-count">2</span></div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <div class="filter-input" style="width:200px;flex:none">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--text-muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input type="text" placeholder="Search campaigns…" oninput="searchCampaigns(this.value)">
+            </div>
+            <select class="filter-select" style="width:140px">
+              <option>All types</option>
+              <option>Email</option>
+              <option>Social</option>
+              <option>Ads</option>
+              <option>Content</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="openModal('new-campaign-modal')">+ New Campaign</button>
+          </div>
+        </div>
+
+        <table class="data-table" id="campaigns-table">
+          <thead>
+            <tr>
+              <th>Campaign</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Reach</th>
+              <th>Open Rate</th>
+              <th>Conversions</th>
+              <th>Revenue</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="campaign-rows">
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Performance chart -->
+      <div class="grid-2" style="margin-top:16px;gap:16px">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Campaign Performance</div>
+              <div class="card-subtitle">Opens vs Clicks over 30 days</div>
+            </div>
+          </div>
+          <div style="height:160px">
+            <svg id="camp-chart" width="100%" height="100%"></svg>
+          </div>
+          <div class="chart-labels">
+            <span class="chart-label">Jun 1</span><span class="chart-label">Jun 8</span>
+            <span class="chart-label">Jun 15</span><span class="chart-label">Jun 22</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Channel Breakdown</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
+            <div>
+              <div class="flex-between" style="margin-bottom:5px">
+                <span style="font-size:13px">📧 Email</span>
+                <span style="font-size:13px;font-weight:700">$7,840 <span style="font-size:11px;font-weight:400;color:var(--text-muted)">61%</span></span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:61%"></div></div>
+            </div>
+            <div>
+              <div class="flex-between" style="margin-bottom:5px">
+                <span style="font-size:13px">📱 Social</span>
+                <span style="font-size:13px;font-weight:700">$2,890 <span style="font-size:11px;font-weight:400;color:var(--text-muted)">23%</span></span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:23%;background:var(--accent-purple)"></div></div>
+            </div>
+            <div>
+              <div class="flex-between" style="margin-bottom:5px">
+                <span style="font-size:13px">🎯 Ads</span>
+                <span style="font-size:13px;font-weight:700">$1,280 <span style="font-size:11px;font-weight:400;color:var(--text-muted)">10%</span></span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:10%;background:var(--warning)"></div></div>
+            </div>
+            <div>
+              <div class="flex-between" style="margin-bottom:5px">
+                <span style="font-size:13px">📝 Content</span>
+                <span style="font-size:13px;font-weight:700">$837 <span style="font-size:11px;font-weight:400;color:var(--text-muted)">6%</span></span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:6%;background:var(--success)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- New Campaign Modal -->
+<div class="modal-overlay" id="new-campaign-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📣 New Campaign</div>
+      <button class="modal-close" onclick="closeModal('new-campaign-modal')">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group" style="grid-column:1/-1">
+        <label class="form-label">Campaign Name</label>
+        <input class="form-input" type="text" placeholder="e.g. July Product Launch">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Type</label>
+        <select class="form-select">
+          <option>Email</option><option>Social</option><option>Ads</option><option>Content</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Start Date</label>
+        <input class="form-input" type="date">
+      </div>
+      <div class="form-group" style="grid-column:1/-1">
+        <label class="form-label">Goal</label>
+        <select class="form-select">
+          <option>Drive sign-ups</option><option>Promote product</option><option>Nurture leads</option>
+          <option>Re-engage inactive users</option><option>Brand awareness</option>
+        </select>
+      </div>
+      <div class="form-group" style="grid-column:1/-1">
+        <label class="form-label">Target Audience</label>
+        <select class="form-select">
+          <option>All subscribers (8,421)</option><option>Trial users (342)</option>
+          <option>Paying customers (1,247)</option><option>Cold leads (4,200)</option>
+        </select>
+      </div>
+    </div>
+    <div style="background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.2);border-radius:8px;padding:12px;margin-bottom:16px;font-size:12px;color:var(--text-secondary)">
+      🤖 <strong style="color:var(--accent-cyan)">AI Agent will handle this campaign automatically</strong> — generating copy, scheduling sends, and optimizing based on performance.
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal('new-campaign-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="createCampaign(this)">Create Campaign</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const CAMPAIGNS = [
+  { name:'Summer Product Launch', sub:'Started Jun 1', type:'email', typelabel:'📧 Email', status:'active', reach:4821, open:38.2, conv:184, rev:4280, badge:'badge-info' },
+  { name:'Weekly Newsletter', sub:'Every Thursday', type:'active', typelabel:'📧 Email', status:'active', reach:2156, open:42.8, conv:89, rev:1840, badge:'badge-info' },
+  { name:'Instagram Growth Push', sub:'Started May 28', type:'social', typelabel:'📱 Social', status:'active', reach:18402, open:null, conv:312, rev:2890, badge:'badge-purple' },
+  { name:'Q3 Google Ads', sub:'Launching Jul 1', type:'ads', typelabel:'🎯 Ads', status:'draft', reach:0, open:null, conv:0, rev:0, badge:'badge-warning' },
+  { name:'Black Friday Teaser', sub:'Completed Nov 2025', type:'email', typelabel:'📧 Email', status:'completed', reach:7821, open:41.0, conv:523, rev:9120, badge:'badge-info' },
+  { name:'Product Hunt Launch', sub:'Completed Mar 2026', type:'social', typelabel:'📱 Social', status:'completed', reach:24000, open:null, conv:892, rev:12400, badge:'badge-purple' },
+];
+
+function renderCampaigns(data) {
+  const statusMap = { active:'badge-success', draft:'badge-warning', completed:'badge-neutral' };
+  const statusLabel = { active:'Active', draft:'Draft', completed:'Done' };
+  const tbody = document.getElementById('campaign-rows');
+  tbody.innerHTML = data.map(c => `
+    <tr>
+      <td>
+        <div style="font-weight:600;font-size:13px">${c.name}</div>
+        <div style="font-size:11px;color:var(--text-muted)">${c.sub}</div>
+      </td>
+      <td><span class="badge ${c.badge}">${c.typelabel}</span></td>
+      <td>
+        <span class="badge ${statusMap[c.status]}">
+          <span class="status-dot ${c.status === 'active' ? 'active' : c.status === 'draft' ? 'paused' : 'idle'}"></span>
+          ${statusLabel[c.status]}
+        </span>
+      </td>
+      <td>${c.reach > 0 ? c.reach.toLocaleString() : '—'}</td>
+      <td>${c.open !== null ? `<span style="color:var(--success);font-weight:600">${c.open}%</span>` : '—'}</td>
+      <td>${c.conv > 0 ? c.conv.toLocaleString() : '—'}</td>
+      <td>${c.rev > 0 ? `<span style="font-weight:600">$${c.rev.toLocaleString()}</span>` : '—'}</td>
+      <td>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-xs" onclick="showToast('Opening campaign editor…','info')">Edit</button>
+          ${c.status === 'active' ? `<button class="btn btn-ghost btn-xs" onclick="showToast('Campaign paused','info')">Pause</button>` : ''}
+          ${c.status === 'draft' ? `<button class="btn btn-primary btn-xs" onclick="showToast('Campaign launched ✓')">Launch</button>` : ''}
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function filterCampaigns(filter, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const filtered = filter === 'all' ? CAMPAIGNS : CAMPAIGNS.filter(c => {
+    if (filter === 'active') return c.status === 'active';
+    if (filter === 'draft') return c.status === 'draft';
+    if (filter === 'completed') return c.status === 'completed';
+    return true;
+  });
+  renderCampaigns(filtered);
+}
+
+function searchCampaigns(q) {
+  const filtered = CAMPAIGNS.filter(c => c.name.toLowerCase().includes(q.toLowerCase()));
+  renderCampaigns(filtered);
+}
+
+function createCampaign(btn) {
+  btn.textContent = 'Creating…'; btn.disabled = true;
+  setTimeout(() => {
+    closeModal('new-campaign-modal');
+    showToast('Campaign created & agent assigned ✓');
+    btn.textContent = 'Create Campaign'; btn.disabled = false;
+  }, 1000);
+}
+
+renderCampaigns(CAMPAIGNS);
+setTimeout(() => {
+  animNum(document.getElementById('m-reach'), 25379);
+  animNum(document.getElementById('m-rev'), 12847, '$');
+}, 200);
+
+window.addEventListener('load', () => {
+  const svg = document.getElementById('camp-chart');
+  const opens = [1820, 2100, 1940, 2350, 2680, 3100, 2900, 3420, 3800, 4100, 4500, 4820, 4200, 4821, 5100, 5400, 5200, 5800, 6100, 5950, 6400, 6200, 6800, 7100, 7400, 7200, 7800, 7600, 8100, 7900];
+  const clicks = [420, 510, 390, 580, 640, 780, 710, 820, 910, 980, 1050, 1180, 1020, 1150, 1240, 1310, 1280, 1400, 1480, 1420, 1560, 1520, 1640, 1700, 1780, 1720, 1860, 1820, 1940, 1900];
+  drawLineChart(svg, opens, [], { dual: true, data2: clicks, color: '#00d4ff', color2: '#7c3aed' });
+});
+</script>
+</body>
+</html>
