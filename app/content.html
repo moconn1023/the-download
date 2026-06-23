@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Engine — ReadyToBuild.io</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-content">
+    <header class="app-header" id="app-header"></header>
+    <main class="page-content">
+
+      <!-- Stats -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">✅</span> Published</div>
+          <div class="metric-value">142</div>
+          <div class="metric-change up">↑ 18%<span class="metric-change-label">this month</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">⏰</span> Scheduled</div>
+          <div class="metric-value">8</div>
+          <div style="font-size:11px;color:var(--text-muted)">Next: Tomorrow 9am</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">📝</span> Drafts</div>
+          <div class="metric-value">12</div>
+          <div style="font-size:11px;color:var(--text-muted)">3 awaiting review</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span class="metric-icon">👁️</span> Total Views</div>
+          <div class="metric-value" id="m-views">0</div>
+          <div class="metric-change up">↑ 24%<span class="metric-change-label">vs last month</span></div>
+        </div>
+      </div>
+
+      <!-- Header row -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+        <div class="tabs" style="margin-bottom:0">
+          <div class="tab active" id="tab-published" onclick="switchTab('published',this)">Published <span class="tab-count">142</span></div>
+          <div class="tab" id="tab-scheduled" onclick="switchTab('scheduled',this)">Scheduled <span class="tab-count">8</span></div>
+          <div class="tab" id="tab-drafts" onclick="switchTab('drafts',this)">Drafts <span class="tab-count">12</span></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <div class="filter-input" style="width:200px;flex:none">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--text-muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="Search content…">
+          </div>
+          <select class="filter-select">
+            <option>All types</option><option>Blog</option><option>Email</option><option>Social</option><option>Newsletter</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="openModal('create-content-modal')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Create
+          </button>
+        </div>
+      </div>
+
+      <!-- Published content grid -->
+      <div id="pane-published">
+        <div class="grid-3" style="gap:16px">
+          <div class="content-card">
+            <div class="content-card-image">📖</div>
+            <div class="content-card-body">
+              <span class="badge badge-purple" style="margin-bottom:8px;display:inline-block">Blog</span>
+              <div class="content-card-title">5 Ways to Scale Your Business with One Person</div>
+              <div class="content-card-meta">
+                <span>Jun 23</span>·<span style="color:var(--success)">2,841 views</span>·<span>12 min read</span>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:10px">
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Opening editor…','info')">Edit</button>
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Link copied ✓')">Share</button>
+              </div>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-image">📧</div>
+            <div class="content-card-body">
+              <span class="badge badge-info" style="margin-bottom:8px;display:inline-block">Email</span>
+              <div class="content-card-title">The Download #47 — AI Tools for Solo Operators</div>
+              <div class="content-card-meta">
+                <span>Jun 19</span>·<span style="color:var(--success)">42.8% open</span>·<span>8.3% click</span>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:10px">
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Opening editor…','info')">Edit</button>
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Resent to 342 cold subscribers','info')">Resend</button>
+              </div>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-image">📱</div>
+            <div class="content-card-body">
+              <span class="badge badge-success" style="margin-bottom:8px;display:inline-block">Social</span>
+              <div class="content-card-title">How I replaced my $8k/month team with AI agents (thread)</div>
+              <div class="content-card-meta">
+                <span>Jun 17</span>·<span style="color:var(--success)">18.4k reach</span>·<span>842 engagements</span>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:10px">
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Opening editor…','info')">Edit</button>
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Link copied ✓')">Share</button>
+              </div>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-image">📖</div>
+            <div class="content-card-body">
+              <span class="badge badge-purple" style="margin-bottom:8px;display:inline-block">Blog</span>
+              <div class="content-card-title">The Solo Operator's Guide to Outbound Email That Doesn't Suck</div>
+              <div class="content-card-meta">
+                <span>Jun 14</span>·<span style="color:var(--success)">1,920 views</span>·<span>9 min read</span>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:10px">
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Opening editor…','info')">Edit</button>
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Link copied ✓')">Share</button>
+              </div>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-image">📧</div>
+            <div class="content-card-body">
+              <span class="badge badge-info" style="margin-bottom:8px;display:inline-block">Email</span>
+              <div class="content-card-title">The Download #46 — Building in Public: My Revenue Numbers</div>
+              <div class="content-card-meta">
+                <span>Jun 12</span>·<span style="color:var(--success)">44.1% open</span>·<span>9.1% click</span>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:10px">
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Opening editor…','info')">Edit</button>
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Resent to cold subscribers','info')">Resend</button>
+              </div>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-image">📱</div>
+            <div class="content-card-body">
+              <span class="badge badge-success" style="margin-bottom:8px;display:inline-block">Social</span>
+              <div class="content-card-title">Why I stopped hiring freelancers (controversial hot take)</div>
+              <div class="content-card-meta">
+                <span>Jun 10</span>·<span style="color:var(--success)">9.2k reach</span>·<span>421 engagements</span>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:10px">
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Opening editor…','info')">Edit</button>
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Link copied ✓')">Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:20px">
+          <button class="btn btn-secondary" onclick="showToast('Loading more content…','info')">Load 20 more</button>
+        </div>
+      </div>
+
+      <!-- Scheduled pane -->
+      <div id="pane-scheduled" style="display:none">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden">
+          <table class="data-table">
+            <thead><tr><th>Title</th><th>Type</th><th>Channel</th><th>Scheduled For</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div style="font-weight:600;font-size:13px">The Download #48</div><div style="font-size:11px;color:var(--text-muted)">AI Automation issue</div></td>
+                <td><span class="badge badge-info">Email</span></td><td>Mailchimp</td>
+                <td>Jun 26 · 9:00 AM</td>
+                <td><span class="badge badge-warning">⏰ Scheduled</span></td>
+                <td><button class="btn btn-ghost btn-xs" onclick="showToast('Opening editor…','info')">Edit</button></td>
+              </tr>
+              <tr>
+                <td><div style="font-weight:600;font-size:13px">10 AI Tools I Use Daily</div><div style="font-size:11px;color:var(--text-muted)">Blog post</div></td>
+                <td><span class="badge badge-purple">Blog</span></td><td>Website</td>
+                <td>Jun 27 · 8:00 AM</td>
+                <td><span class="badge badge-warning">⏰ Scheduled</span></td>
+                <td><button class="btn btn-ghost btn-xs" onclick="showToast('Opening editor…','info')">Edit</button></td>
+              </tr>
+              <tr>
+                <td><div style="font-weight:600;font-size:13px">Instagram carousel: Solo founder tools</div><div style="font-size:11px;color:var(--text-muted)">5-slide carousel</div></td>
+                <td><span class="badge badge-success">Social</span></td><td>Instagram</td>
+                <td>Jun 28 · 11:00 AM</td>
+                <td><span class="badge badge-warning">⏰ Scheduled</span></td>
+                <td><button class="btn btn-ghost btn-xs" onclick="showToast('Opening editor…','info')">Edit</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Drafts pane -->
+      <div id="pane-drafts" style="display:none">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden">
+          <table class="data-table">
+            <thead><tr><th>Title</th><th>Type</th><th>Last Edited</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div style="font-weight:600;font-size:13px">How I 10x'd My Email List in 90 Days</div><div style="font-size:11px;color:var(--text-muted)">AI-generated draft, needs review</div></td>
+                <td><span class="badge badge-purple">Blog</span></td>
+                <td>Today, 2:30pm</td>
+                <td><span class="badge badge-warning">Needs Review</span></td>
+                <td style="display:flex;gap:6px">
+                  <button class="btn btn-ghost btn-xs" onclick="showToast('Opening editor…','info')">Edit</button>
+                  <button class="btn btn-primary btn-xs" onclick="showToast('Scheduled for tomorrow 9am ✓')">Schedule</button>
+                </td>
+              </tr>
+              <tr>
+                <td><div style="font-weight:600;font-size:13px">The Download #48 — AI Tools Special</div><div style="font-size:11px;color:var(--text-muted)">Newsletter draft</div></td>
+                <td><span class="badge badge-info">Email</span></td>
+                <td>Jun 22, 5:12pm</td>
+                <td><span class="badge badge-neutral">Draft</span></td>
+                <td style="display:flex;gap:6px">
+                  <button class="btn btn-ghost btn-xs" onclick="showToast('Opening editor…','info')">Edit</button>
+                  <button class="btn btn-primary btn-xs" onclick="showToast('Scheduled ✓')">Schedule</button>
+                </td>
+              </tr>
+              <tr>
+                <td><div style="font-weight:600;font-size:13px">Twitter thread: My $0→$12k revenue story</div><div style="font-size:11px;color:var(--text-muted)">20-tweet thread outline</div></td>
+                <td><span class="badge badge-success">Social</span></td>
+                <td>Jun 21, 10:00am</td>
+                <td><span class="badge badge-warning">Needs Review</span></td>
+                <td style="display:flex;gap:6px">
+                  <button class="btn btn-ghost btn-xs" onclick="showToast('Opening editor…','info')">Edit</button>
+                  <button class="btn btn-primary btn-xs" onclick="showToast('Scheduled ✓')">Schedule</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Create Content Modal -->
+<div class="modal-overlay" id="create-content-modal">
+  <div class="modal" style="width:540px">
+    <div class="modal-header">
+      <div class="modal-title">✍️ Create Content</div>
+      <button class="modal-close" onclick="closeModal('create-content-modal')">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="content-type-btn active" onclick="selectType(this,'blog')" style="border:1px solid var(--accent-cyan);border-radius:8px;padding:12px;cursor:pointer;text-align:center;background:rgba(0,212,255,0.07)">
+        <div style="font-size:24px;margin-bottom:4px">📖</div>
+        <div style="font-size:13px;font-weight:600">Blog Post</div>
+      </div>
+      <div class="content-type-btn" onclick="selectType(this,'email')" style="border:1px solid var(--border);border-radius:8px;padding:12px;cursor:pointer;text-align:center">
+        <div style="font-size:24px;margin-bottom:4px">📧</div>
+        <div style="font-size:13px;font-weight:600">Email</div>
+      </div>
+      <div class="content-type-btn" onclick="selectType(this,'social')" style="border:1px solid var(--border);border-radius:8px;padding:12px;cursor:pointer;text-align:center">
+        <div style="font-size:24px;margin-bottom:4px">📱</div>
+        <div style="font-size:13px;font-weight:600">Social Post</div>
+      </div>
+      <div class="content-type-btn" onclick="selectType(this,'newsletter')" style="border:1px solid var(--border);border-radius:8px;padding:12px;cursor:pointer;text-align:center">
+        <div style="font-size:24px;margin-bottom:4px">📰</div>
+        <div style="font-size:13px;font-weight:600">Newsletter</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Topic / Title</label>
+      <input class="form-input" type="text" placeholder="e.g. How to automate your marketing with AI in 2026">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Key points to include (optional)</label>
+      <textarea class="form-input" placeholder="- Main benefit of AI agents&#10;- How to get started&#10;- Real ROI numbers"></textarea>
+    </div>
+    <div style="background:rgba(124,58,237,0.07);border:1px solid rgba(124,58,237,0.2);border-radius:8px;padding:12px;margin-bottom:16px">
+      <div style="font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:8px">
+        🤖 <span><strong style="color:#a78bfa">Content Writer Agent</strong> will generate this using your brand voice and SEO guidelines.</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal('create-content-modal')">Cancel</button>
+      <button class="btn btn-secondary" onclick="generateContent(this,'draft')">Save as Draft</button>
+      <button class="btn btn-primary" onclick="generateContent(this,'generate')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Generate with AI
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  initPlatform('content', 'Content Engine',
+    `<button class="btn btn-primary btn-sm" onclick="openModal('create-content-modal')">+ Create</button>`
+  );
+  setTimeout(() => animNum(document.getElementById('m-views'), 84210), 200);
+
+  function switchTab(tab, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    ['published','scheduled','drafts'].forEach(p => {
+      document.getElementById('pane-' + p).style.display = p === tab ? '' : 'none';
+    });
+  }
+
+  function selectType(el) {
+    document.querySelectorAll('.content-type-btn').forEach(b => {
+      b.style.border = '1px solid var(--border)';
+      b.style.background = '';
+    });
+    el.style.border = '1px solid var(--accent-cyan)';
+    el.style.background = 'rgba(0,212,255,0.07)';
+  }
+
+  function generateContent(btn, mode) {
+    btn.textContent = mode === 'generate' ? 'Generating…' : 'Saving…';
+    btn.disabled = true;
+    setTimeout(() => {
+      closeModal('create-content-modal');
+      showToast(mode === 'generate' ? 'Content generated! Check Drafts ✓' : 'Saved as draft ✓');
+      btn.disabled = false;
+      btn.textContent = mode === 'generate' ? 'Generate with AI' : 'Save as Draft';
+    }, 1400);
+  }
+</script>
+</body>
+</html>
